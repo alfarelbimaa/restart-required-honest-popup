@@ -14,6 +14,9 @@ const line =
 if (line.length < 1 || line.length > 199) {
   throw new Error(`entry line must be 1-199 characters, got ${line.length}`);
 }
+if (line.includes('\n') || line.trim() !== line) {
+  throw new Error('entry must be a single line with no padding');
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
